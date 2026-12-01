@@ -1,294 +1,223 @@
-# Retail Credit Risk Analytics: Explainable Loan Default Prediction
+# Retail Credit Risk Analytics: Explainable Default Prediction
 
-> Credit risk modelling, portfolio monitoring, threshold strategy, SHAP explainability, and model governance for retail lending analytics
+A Python credit-risk project combining data-quality checks, default-risk modelling, SHAP explanations and threshold selection under a review-capacity constraint. On held-out test data, the selected XGBoost model identified 62.2% of observed defaults while flagging 29.5% of records for review.
 
-![Python](https://img.shields.io/badge/Python-3.10-blue)
-![Machine Learning](https://img.shields.io/badge/ML-XGBoost%20%7C%20Random%20Forest%20%7C%20Logistic%20Regression-green)
-![Explainable AI](https://img.shields.io/badge/XAI-SHAP%20%7C%20Counterfactuals%20%7C%20Anchor--Style%20Rules-purple)
-![Governance](https://img.shields.io/badge/Governance-Model%20Card%20%7C%20Monitoring%20Plan%20%7C%20Controls-orange)
+**134,417 portfolio records · XGBoost · SHAP · Model governance documentation**
+
+> Independent portfolio demonstration for manual-review prioritization and portfolio monitoring. Results are retrospective model evaluations, not measured reductions in defaults or credit losses.
 
 ---
 
-## Recruiter Summary
+## At a glance
 
-This project demonstrates an end-to-end retail credit risk analytics workflow for identifying borrowers with elevated default risk. It combines Excel workbook ingestion, data quality assessment, portfolio monitoring, leakage-safe feature engineering, imbalanced classification modelling, SHAP explainability, threshold selection under review-cap constraints, and model governance documentation.
-
-| Area | Evidence |
+| Area | Project summary |
 |---|---|
-| Business use case | Prioritize higher-risk borrowers for manual review and portfolio monitoring |
-| Model objective | Rank default risk, not automate credit approval or decline |
-| Champion model | XGBoost weighted baseline |
-| Test ROC-AUC | 0.7478 |
-| Selected threshold | 0.560 |
-| Test recall | 62.21% |
-| Test review rate | 29.46%, kept below the 30% review-cap assumption |
-| Governance outputs | Model card, validation summary, monitoring plan, control register, risk-limit register, and stakeholder brief |
-
-This project is designed for Canadian banking, credit risk, risk analytics, model risk, portfolio analytics, and finance data analyst roles.
+| **Business problem** | A credit-review team has limited capacity and needs to prioritize borrowers with elevated default risk. |
+| **What I built** | A workflow covering Excel ingestion, data-quality assessment, portfolio analysis, feature engineering, model comparison, threshold selection, explainability and governance documentation. |
+| **Selected model** | Class-weighted XGBoost baseline, with a threshold selected on validation data under a 30% review-rate constraint. |
+| **Test result** | 62.21% recall and 19.09% precision while flagging 29.46% of records for review. |
+| **Intended use** | Risk ranking, manual-review prioritization and portfolio monitoring—not automated credit approval or decline. |
+| **Core tools** | Python, pandas, NumPy, scikit-learn, XGBoost and SHAP. |
 
 ---
 
-## Business Problem
+## Business problem
 
-Retail lenders need to identify borrowers who may become seriously delinquent or default before losses materialize. A useful credit risk solution should not only generate a model score; it should also help answer practical business questions:
+A useful credit-risk model must do more than assign a score. It must help analysts decide which records warrant attention, explain the factors influencing those scores and make the workload trade-off visible.
 
-- Which borrower and loan segments show elevated default risk?
-- Which data quality issues affect reporting and model reliability?
-- Which variables are safe for modelling, and which create leakage or governance concerns?
-- Which model ranks default risk most effectively under class imbalance?
-- What threshold balances default capture with manual-review capacity?
-- Why does the model classify a borrower as higher risk?
-- What controls are required before a model like this could be used in a financial institution?
+This project addresses five questions:
 
-This project connects **credit risk business context**, **data analytics**, **machine learning**, **explainability**, and **model governance** in one reproducible workflow.
+- Which borrower and loan segments show elevated observed default rates?
+- Which data-quality issues could affect analysis and model reliability?
+- Which features are appropriate at the intended prediction point?
+- How much default capture is possible within a limited review capacity?
+- What explanations, documentation and monitoring would support further evaluation?
 
 ---
 
-## Project Highlights
+## Model results and review trade-off
 
-| Area | Result |
+The operating threshold was selected using validation data, then evaluated on the held-out test set.
+
+| Measure | Held-out test result |
 |---|---:|
-| Portfolio records | 134,417 |
-| Observed default rate | 9.04% |
-| Total portfolio exposure | ~$14.70B |
-| Defaulted exposure share | 5.96% |
-| Champion operating model | XGBoost weighted baseline |
-| Validation ROC-AUC | 0.7512 |
-| Validation PR-AUC | 0.2263 |
-| Test ROC-AUC | 0.7478 |
-| Test PR-AUC | 0.2147 |
-| Selected operating threshold | 0.560 |
-| Test recall at operating threshold | 62.21% |
-| Test precision at operating threshold | 19.09% |
-| Test review rate at operating threshold | 29.46% |
-| Primary governance decision | Manual-review prioritization and risk monitoring |
-
-Accuracy is not used as the primary metric because default prediction is an imbalanced classification problem. The project focuses on ROC-AUC, PR-AUC, recall, precision, review rate, threshold strategy, and business-cost trade-offs.
-
----
-
-## Business Impact
-
-The selected operating threshold captures approximately **62% of observed default cases** on the held-out test set while keeping the manual-review population below the project’s **30% review-rate cap**.
-
-This converts model output into an operationally usable process:
-
-1. Rank borrowers by predicted default risk.
-2. Prioritize the highest-risk accounts for manual review.
-3. Monitor segment-level risk and model performance over time.
-4. Use explanations and governance controls before any business action.
-
-The project separates three decisions that are often incorrectly combined:
-
-| Decision            | Question Answered                                                     |
-| ------------------- | --------------------------------------------------------------------- |
-| Model selection     | Which model ranks default risk most effectively?                      |
-| Threshold selection | Which cutoff fits review capacity and risk appetite?                  |
-| Governance approval | Is the model explainable, controlled, and suitable for monitored use? |
-
-This makes the project more realistic than a simple model-training notebook that reports accuracy only.
-
----
-
-## Key Insights
-
-### 1. Default risk is not evenly distributed
-
-Portfolio analysis shows that default risk varies across borrower, loan, and exposure segments. This supports the need for segmentation, monitoring, and targeted review rather than treating all borrowers as having equal risk.
-
-### 2. Missingness can be informative
-
-Several important variables contain material missingness. Instead of dropping incomplete records, the project creates missingness flags and documents where missing data may carry operational or risk information.
-
-### 3. Leakage prevention is essential
-
-Repayment-derived and target-adjacent variables are excluded from the baseline predictive feature set. This prevents the model from learning information that would not be available at the intended prediction point.
-
-### 4. Threshold selection is a business decision
-
-The final threshold is selected using validation data under a review-cap constraint, then confirmed once on the test set. This reflects how risk models are often operationalized in real business settings.
-
-### 5. Explainability improves stakeholder trust
-
-The project uses SHAP and borrower-level explanations to identify important model drivers. Explanations are treated as decision-support tools, not as automatic adverse-action reasons.
-
-### 6. Governance is part of the deliverable
-
-The project includes a model card, validation summary, monitoring plan, control register, and stakeholder brief. These outputs demonstrate awareness of model-risk management expectations in financial institutions.
-
----
-
-## Visual Outputs
-
-> Image paths assume the project pipeline has been run locally.
-
-### Portfolio Target Distribution
-
-![Portfolio target distribution](reports/figures/04_target_distribution.png)
-
-### Default Rate by Loan Category
-
-![Default rate by loan category](reports/figures/default_rate_by_loan_category.png)
-
-### Global SHAP Drivers
-
-![Global SHAP feature importance](reports/figures/08_xai_global_grouped_shap_top_features.png)
-
----
-
-## Methodology
-
-```mermaid
-flowchart LR
-    A[Raw Excel Workbook] --> B[Data Ingestion and Schema Review]
-    B --> C[Data Quality Assessment]
-    C --> D[Cleaning and Preprocessing]
-    D --> E[Portfolio Monitoring and EDA]
-    E --> F[Feature Engineering and Leakage Review]
-    F --> G[Model Training and Validation]
-    G --> H[Threshold Selection and Business Costing]
-    H --> I[Explainable AI]
-    I --> J[Model Governance and Monitoring]
-```
-
----
-
-## Model & Governance Summary
-
-The final operating model is an **XGBoost weighted baseline** selected for default-risk ranking and manual-review prioritization. The model is not positioned as an automated credit approval or decline engine.
-
-| Area | Summary |
-|---|---|
-| Champion model | XGBoost weighted baseline |
-| Modelling objective | Rank borrowers by default risk for manual review |
-| Primary business use | Portfolio monitoring and early-warning risk prioritization |
-| Test ROC-AUC | 0.7478 |
-| Test PR-AUC | 0.2147 |
+| ROC-AUC | 0.7478 |
+| PR-AUC | 0.2147 |
 | Selected threshold | 0.560 |
-| Test recall | 62.21% |
-| Test precision | 19.09% |
-| Test review rate | 29.46% |
-| Review-rate constraint | Kept below the 30% review-cap assumption |
-| Governance decision | Use for decision support and monitoring, not automated credit decline |
+| Recall | 62.21% |
+| Precision | 19.09% |
+| Review rate | 29.46% |
 
-The selected threshold captures approximately **62% of observed default cases** on the held-out test set while keeping the manual-review population below the project’s review-cap assumption. This makes the model operationally useful for prioritizing higher-risk borrowers without overwhelming review teams.
+**What this means:** The selected threshold identified approximately 62 of every 100 observed defaults while flagging approximately 29 of every 100 records for review. About one in five flagged records corresponded to an observed default.
 
-### Governance considerations include:
+This illustrates the trade-off between default capture and review workload. It does not establish that reviewing those records would prevent default or reduce losses.
 
-- Leakage-safe feature selection
-- Train, validation, and test separation
-- Review-cap-based threshold selection
-- Use of PR-AUC, recall, precision, and review rate instead of accuracy alone
-- SHAP-based global and local explainability
-- Model card and validation summary
-- Monitoring plan and control register
-- Responsible-use limitation for manual-review prioritization only
+The review rate remained below the project’s 30% capacity assumption on the test set. A fixed threshold would not guarantee the same review volume on future data.
 
-Before any real production use, this type of model would require independent validation, fairness testing, privacy/legal review, calibration review, drift monitoring, and formal model-risk approval.
+Accuracy is not the primary evaluation measure because the dataset is imbalanced, with an observed default rate of approximately 9.04%.
 
 ---
 
-## Detailed Documentation
+## Analytical findings and decisions
 
-Additional documentation is available in the `docs/` folder:
-
-- `docs/model_results_summary.md`
-- `docs/governance_and_controls.md`
-- `docs/notebook_workflow.md`
-- `docs/explainability_outputs.md`
+| Finding or consideration | Project response |
+|---|---|
+| Default rates vary across borrower and loan segments. | Analyze segment-level outcomes alongside overall model performance. |
+| Missing values may contain predictive information. | Retain missingness indicators and document their potential dependence on data-capture processes. |
+| Repayment-derived fields can introduce leakage. | Exclude identified target-adjacent variables from predictive features and retain appropriate fields for descriptive monitoring. |
+| The classification threshold determines review workload. | Select the threshold on validation data under an explicit review-rate constraint. |
+| Model scores require interpretation. | Use SHAP for global and individual explanations, supported by documented limitations. |
+| Predictive performance alone is insufficient for deployment. | Produce a model card, validation summary, monitoring plan and control documentation. |
 
 ---
 
-## How to Run Locally
+## Data and preparation
 
-### 1. Clone the repository
+The project begins with a multi-sheet Excel workbook containing loan, employment, personal and credit-behaviour information.
 
-```bash
-git clone https://github.com/your-username/credit-risk-xai-model-governance.git
-cd credit-risk-xai-model-governance
-```
+| Area | Scope |
+|---|---|
+| Portfolio size | 134,417 records |
+| Observed default rate | Approximately 9.04% |
+| Source format | Excel workbook |
+| Preparation | Schema review, missing-value assessment, duplicate review, cleaning and feature engineering |
+| Data availability | Raw workbook excluded from the repository |
 
-### 2. Create and activate environment
+The preparation workflow examines record structure and data quality before modelling. Missingness indicators and other derived features are documented so their role can be reviewed alongside model results.
+
+The dataset is used for portfolio demonstration and should not be represented as a production Canadian bank portfolio.
+
+---
+
+## Modelling approach
+
+1. **Define the analytical objective:** Rank default risk for manual-review prioritization.
+2. **Inspect and prepare the data:** Review schemas, missing values, duplicates and reporting consistency.
+3. **Explore portfolio risk:** Examine target balance and borrower/loan segments.
+4. **Review feature eligibility:** Exclude identified leakage-prone and sensitive fields.
+5. **Train and compare models:** Evaluate logistic regression, random forest and XGBoost approaches.
+6. **Select an operating threshold:** Use validation data to assess default capture, precision, review volume and illustrative cost trade-offs.
+7. **Evaluate on held-out data:** Report the selected model’s test performance.
+8. **Explain and document:** Produce SHAP outputs, diagnostic explanations and governance documentation.
+
+Model selection, threshold selection and deployment approval are separate decisions. This project demonstrates the first two and provides documentation to support further review; it does not establish production approval.
+
+---
+
+## Explainability
+
+The project includes:
+
+- Global SHAP analysis to summarize features influencing model scores.
+- Individual explanations to inspect why a record receives a higher or lower score.
+- Anchor-style rules and counterfactual diagnostics to explore model behaviour.
+
+Explanations describe the model’s behaviour, not causal relationships. Counterfactual scenarios are diagnostic exercises rather than customer recommendations or automatic adverse-action reasons.
+
+---
+
+## Governance and monitoring
+
+| Area | Project treatment |
+|---|---|
+| Feature leakage | Review and exclusion of identified repayment-derived and target-adjacent predictors |
+| Evaluation separation | Separate training, validation and test stages |
+| Threshold selection | Validation-based selection under an explicit review-capacity assumption |
+| Performance reporting | ROC-AUC, PR-AUC, recall, precision and review rate |
+| Explainability | Global and individual SHAP analysis with interpretation boundaries |
+| Documentation | Model card, validation summary, monitoring plan, control register, risk-limit register and stakeholder brief |
+| Intended-use restriction | Manual-review prioritization and portfolio monitoring |
+
+The monitoring plan describes proposed checks for performance, score distributions, review volume and data quality. These are project controls, not evidence of a deployed monitoring system.
+
+Before operational use, further work would include independent validation, calibration assessment, fairness testing, temporal evaluation and appropriate privacy, legal and model-risk review.
+
+---
+
+## Technical skills demonstrated
+
+| Area | Tools and methods |
+|---|---|
+| Data preparation | pandas, NumPy, openpyxl, Excel ingestion and schema review |
+| Portfolio analysis | Exploratory analysis, segment comparisons and risk reporting |
+| Machine learning | scikit-learn, XGBoost, random forest, logistic regression and class-imbalance handling |
+| Evaluation | ROC-AUC, PR-AUC, recall, precision and review-capacity trade-offs |
+| Explainability | SHAP, anchor-style rules and counterfactual diagnostics |
+| Visualization | matplotlib, seaborn and Plotly |
+| Governance communication | Model documentation, monitoring proposals, control registers and stakeholder summaries |
+
+---
+
+## Where to start reviewing
+
+| Documentation | What to review |
+|---|---|
+| [Model results summary](docs/model_results_summary.md) | Model comparison and operating results |
+| [Governance and controls](docs/governance_and_controls.md) | Intended use, limitations and control design |
+| [Explainability outputs](docs/explainability_outputs.md) | Model drivers and individual explanations |
+| [Notebook workflow](docs/notebook_workflow.md) | Analytical sequence and implementation details |
+
+Additional visual outputs include the [target distribution](reports/figures/04_target_distribution.png) and [global SHAP drivers](reports/figures/08_xai_global_grouped_shap_top_features.png).
+
+---
+
+## Run locally
+
+**Requirements:** Python 3.10 and access to the source workbook.
+
+From the repository root, create a virtual environment:
 
 ```bash
 python -m venv .venv
 ```
 
-Windows PowerShell:
+Activate it on Windows PowerShell:
 
 ```powershell
 .venv\Scripts\Activate.ps1
 ```
 
-macOS/Linux:
+Or on macOS/Linux:
 
 ```bash
 source .venv/bin/activate
 ```
 
-### 3. Install dependencies
+Install dependencies:
 
 ```bash
-python.exe -m pip install --upgrade pip
-pip install -r requirements.txt
+python -m pip install --upgrade pip
+python -m pip install -r requirements.txt
 ```
 
-### 4. Add the raw workbook locally
-
-Place the workbook at:
+Place the required workbook at:
 
 ```text
 data/raw/Credit_Risk_Dataset.xlsx
 ```
 
-Raw data is intentionally excluded from GitHub.
+Follow the [notebook workflow](docs/notebook_workflow.md) and run notebooks 00 through 09 in order.
 
-### 5. Run the full script pipeline
-
-The full notebook-by-notebook explanation is available in `docs/notebook_workflow.md`.
-
-### 6. Run notebooks in order
-
-Open and run notebooks from `00` to `09`. The notebooks explain both the technical implementation and the business reasoning behind each decision.
+**Reproducibility limitation:** The raw workbook is not included. A repository download alone is therefore insufficient to reproduce the complete analysis. Published outputs and documentation can be reviewed without it.
 
 ---
 
-## Tools & Skills Demonstrated
+## Scope and limitations
 
-| Area | Tools / Methods | Skills Demonstrated |
-|---|---|---|
-| Data analysis | Python, pandas, NumPy, SciPy | Data cleaning, exploratory analysis, statistical review, borrower-level feature analysis |
-| Spreadsheet ingestion | openpyxl, Excel workbook inputs | Structured Excel data ingestion, schema review, source-file validation |
-| Credit risk modelling | scikit-learn, XGBoost, imbalanced-learn | Default-risk classification, imbalanced modelling, model comparison, risk ranking |
-| Threshold strategy | Validation/test split, review-rate cap, business-cost assumptions | Operating threshold selection, recall/precision trade-off analysis, manual-review prioritization |
-| Model evaluation | ROC-AUC, PR-AUC, recall, precision, F1, Brier score, review rate | Performance evaluation beyond accuracy, business-focused model interpretation |
-| Explainable AI | SHAP, anchor-style rules, counterfactual diagnostics | Global feature importance, borrower-level explanations, stakeholder-readable model drivers |
-| Model diagnostics | Deepchecks, validation reports | Model quality checks, diagnostic reporting, validation evidence |
-| Governance reporting | Model card, validation summary, monitoring plan, control register, risk-limit register | Model-risk awareness, responsible-use documentation, monitoring and control design |
-| Visualization | matplotlib, seaborn, plotly | Risk trend visuals, portfolio monitoring charts, model explanation plots |
-| Code quality | pytest, black, ruff | Testing, formatting, linting, maintainable project structure |
-| Version control | Git, GitHub | Professional repository organization, reproducible portfolio documentation |
+- Results describe the supplied dataset and do not demonstrate performance on a production Canadian lending portfolio.
+- Held-out test performance does not establish stability across future periods, institutions or changing borrower populations.
+- The selected threshold satisfies the review-capacity assumption on the evaluated sample; future review rates may differ.
+- Model scores should not be interpreted as calibrated probabilities of default without calibration assessment.
+- Missingness indicators may reflect data-collection practices that change over time.
+- Illustrative cost assumptions support scenario comparison, not claims of realized savings.
+- SHAP and diagnostic explanations do not establish causation or replace independent validation.
+- The model supports investigation and prioritization; it is not an automated lending decision system.
 
 ---
 
-## Target Roles This Project Supports
+## About the author
 
-| Target Role | Project Evidence |
-|---|---|
-| Credit Risk Analyst | Default-rate analysis, borrower segmentation, portfolio exposure review, delinquency-risk interpretation, and threshold-based review prioritization |
-| Risk Analytics Analyst | Python modelling, validation metrics, threshold strategy, monitoring KPI design, and business-cost trade-off analysis |
-| Model Risk Analyst | Leakage review, model validation summary, model card, control register, explainability documentation, and responsible-use limitations |
-| Data Analyst - Banking / Finance | Data quality checks, exploratory analysis, reporting tables, reproducible pipelines, and business-focused insights |
-| Portfolio Analytics Analyst | Review-rate analysis, risk ranking, segment-level monitoring, exposure analysis, and portfolio performance tracking |
-| Banking Data Scientist | XGBoost, Random Forest, imbalanced classification, SHAP explainability, threshold tuning, and model monitoring |
-| BI / Reporting Analyst | Governance tables, KPI snapshots, stakeholder summaries, structured reporting outputs, and executive-ready documentation |
+**Namarshi Palit**
+Data Analyst focused on banking analytics, credit risk, data quality and reporting.
 
----
-
-## Limitations
-
-- The dataset is used for portfolio demonstration and does not represent a production Canadian bank system.
-- The model is intended for default-risk ranking and manual-review prioritization, not automated credit approval or decline.
-- Business-cost assumptions are illustrative and used only for threshold comparison.
-- Counterfactual scenarios are diagnostic only and are not customer-facing recommendations.
-- Additional production work would require independent validation, fairness testing, calibration review, privacy/legal review, monitoring automation, deployment controls, and stakeholder approval.
+[GitHub](https://github.com/namarshi-data) · [LinkedIn](https://www.linkedin.com/in/namarshi-palit-1a9534186) · [Email](mailto:namarshi.palit.official@gmail.com)
