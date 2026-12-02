@@ -33,7 +33,7 @@ This dictionary is based on the source workbook structure reviewed during projec
 | Married | Marital status | Categorical feature; fairness review |
 | Dependents | Number of dependents | Numeric/ordinal feature |
 | Home | Housing ownership status | Categorical feature |
-| Pincode | Location proxy | Candidate for Canadian postal-code synthetic remapping or exclusion depending on governance decision |
+| Pincode | Location proxy | Masked location field; excluded from the model as a potential socioeconomic proxy |
 | Social Profile | Social profile flag | Categorical feature; fairness/proxy review |
 | Is_verified | Verification status | Categorical feature |
 

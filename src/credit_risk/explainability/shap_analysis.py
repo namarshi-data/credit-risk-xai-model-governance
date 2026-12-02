@@ -106,11 +106,13 @@ def load_explainability_artifacts(
     )
     recommended_threshold_path = recommended_threshold_path or _first_existing(
         [
+            # Current outputs first: Notebook 07 / run_threshold_selection_pipeline.py,
+            # then Notebook 06. Unnumbered names are legacy fallbacks only.
+            table_dir / "07_operational_threshold_recommendation_validation.csv",
+            table_dir / "06_recommended_threshold_summary.csv",
+            table_dir / "06_operational_model_threshold_recommendation.csv",
             table_dir / "recommended_threshold_summary.csv",
             table_dir / "recommended_operational_threshold_summary.csv",
-            table_dir / "07_recommended_threshold_summary.csv",
-            table_dir / "07_recommended_operational_threshold_summary.csv",
-            table_dir / "06_recommended_operational_threshold_summary.csv",
         ],
         "recommended threshold summary",
     )

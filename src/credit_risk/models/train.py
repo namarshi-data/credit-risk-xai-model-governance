@@ -98,6 +98,19 @@ SENSITIVE_OR_PROXY_COLUMNS = [
     "gender",
     "pincode",
     "social_profile",
+    "married",
+    "gender_missing_flag",
+    "pincode_missing_flag",
+    "social_profile_missing_flag",
+    "married_missing_flag",
+]
+# Duplicate data-quality signal, or counts that include repayment information.
+DATA_QUALITY_REPORTING_ONLY_COLUMNS = [
+    "amount_missing_raw_flag",
+    "core_data_quality_issue_count",
+    "has_core_data_quality_issue",
+    "broad_data_quality_issue_count",
+    "has_broad_data_quality_issue",
 ]
 HIGH_CARDINALITY_OR_ENCRYPTED_COLUMNS = [
     "industry",
@@ -224,6 +237,7 @@ def infer_feature_columns(modeling_df: pd.DataFrame) -> tuple[list[str], list[st
     excluded.update([col for col in LEAKAGE_RISK_COLUMNS if col in modeling_df.columns])
     excluded.update([col for col in SENSITIVE_OR_PROXY_COLUMNS if col in modeling_df.columns])
     excluded.update([col for col in HIGH_CARDINALITY_OR_ENCRYPTED_COLUMNS if col in modeling_df.columns])
+    excluded.update([col for col in DATA_QUALITY_REPORTING_ONLY_COLUMNS if col in modeling_df.columns])
 
     feature_cols = [col for col in modeling_df.columns if col not in excluded]
     numeric_features = [col for col in feature_cols if pd.api.types.is_numeric_dtype(modeling_df[col])]
@@ -246,6 +260,8 @@ def infer_feature_columns(modeling_df: pd.DataFrame) -> tuple[list[str], list[st
             reason = "sensitive_or_proxy_governance_excluded"
         elif col in HIGH_CARDINALITY_OR_ENCRYPTED_COLUMNS:
             reason = "high_cardinality_or_encrypted_governance_excluded"
+        elif col in DATA_QUALITY_REPORTING_ONLY_COLUMNS:
+            reason = "data_quality_reporting_only"
         else:
             reason = "excluded"
         rows.append({"feature": col, "feature_type": "excluded", "model_use": reason})

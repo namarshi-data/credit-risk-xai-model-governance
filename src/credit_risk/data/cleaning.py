@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-"""Cleaning utilities for the Canadian retail credit-risk project.
+"""Cleaning utilities for the retail credit-risk project.
 
 Cleaning decisions are intentionally conservative: rows are preserved, missingness
 is flagged, and modelling transformations are deferred to the modelling pipeline

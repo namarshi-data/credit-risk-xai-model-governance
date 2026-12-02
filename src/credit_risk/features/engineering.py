@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-"""Feature engineering utilities for the Canadian retail credit-risk project.
+"""Feature engineering utilities for the retail credit-risk project.
 
 Design principles
 -----------------

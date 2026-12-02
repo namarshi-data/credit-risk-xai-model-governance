@@ -1,1 +1,1 @@
-"""Governance utilities for Canadian retail credit risk XAI project."""
+"""Governance utilities for the retail credit risk XAI project."""

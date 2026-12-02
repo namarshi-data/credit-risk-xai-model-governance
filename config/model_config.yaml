@@ -1,37 +1,42 @@
-split:
-  test_size: 0.20
-  validation_size: 0.20
+# Settings used by the pipeline, recorded here for reference.
+# The pipeline does not read this file: the values below are set in code
+# (sources noted on each block). Keep both in step if you change one.
+
+split:  # src/credit_risk/features/engineering.py
+  train: 0.70
+  validation: 0.15
+  test: 0.15
+  stratify_on: defaulter
   random_state: 42
-  stratify: true
 
-metrics:
-  primary_selection_metric: pr_auc
-  secondary_metrics:
-    - roc_auc
-    - recall
-    - precision
-    - f1
-    - balanced_accuracy
-    - matthews_corrcoef
-    - brier_score
+models:  # src/credit_risk/models/train.py
+  - logistic_regression_train_only_baseline   # class_weight: balanced
+  - random_forest_weighted_baseline           # class_weight: balanced_subsample
+  - random_forest_random_search_tuned
+  - xgboost_weighted_baseline                 # scale_pos_weight from training data; champion
+  - xgboost_hyperopt_tuned
+  - xgboost_hyperopt_tuned_skew_treated
 
-models:
-  baseline:
-    logistic_regression:
-      class_weight: balanced
-  tree_models:
-    random_forest:
-      n_estimators: 300
-      class_weight: balanced_subsample
-      random_state: 42
-    xgboost:
-      objective: binary:logistic
-      eval_metric: aucpr
-      random_state: 42
-      tree_method: hist
+threshold_selection:  # scripts/run_threshold_selection_pipeline.py
+  chosen_on: validation
+  confirmed_on: test
+  grid: {start: 0.01, stop: 0.99}
+  objective: lowest scenario cost
+  constraints:
+    max_review_rate: 0.30
+    min_recall: 0.60
 
-thresholding:
-  optimize_for: expected_business_cost
-  default_thresholds_to_compare: [0.05, 0.10, 0.15, 0.20, 0.25, 0.30, 0.40, 0.50]
-  false_negative_cost_multiplier: 5
-  false_positive_cost_multiplier: 1
+business_cost_assumptions:  # illustrative, for comparing options only
+  missed_default_usd: 5000
+  review_of_non_defaulter_usd: 500
+
+metrics_reported:
+  - roc_auc
+  - pr_auc
+  - recall
+  - precision
+  - f1
+  - mcc
+  - brier_score
+  - review_rate
+  - business_cost

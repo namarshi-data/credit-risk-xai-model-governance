@@ -1,6 +1,6 @@
 project:
-  name: canadian-retail-credit-risk-xai
-  business_context: Canadian retail lending portfolio risk analytics
+  name: retail-credit-risk-xai
+  business_context: Retail lending default-risk analytics on an anonymized multi-sheet workbook
   target_column: defaulter
 
 paths:

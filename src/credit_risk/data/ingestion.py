@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-"""Data-ingestion utilities for the Canadian retail credit-risk project.
+"""Data-ingestion utilities for the retail credit-risk project.
 
 This module owns the raw Excel ingestion and observation-grain merge logic used
 by Notebook 01 and ``scripts/run_data_pipeline.py``.

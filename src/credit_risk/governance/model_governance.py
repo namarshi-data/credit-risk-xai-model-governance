@@ -462,7 +462,7 @@ def write_model_card(inputs: GovernanceInputs, output_path: Path) -> None:
     limits = build_model_risk_limit_register(inputs)
     controls = build_control_register()
 
-    text = f"""# Model Card - Canadian Retail Credit Risk XAI
+    text = f"""# Model Card - Retail Credit Risk XAI
 
 ## Model overview
 

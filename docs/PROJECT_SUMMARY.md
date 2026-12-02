@@ -1,8 +1,8 @@
 # Project Summary
 
-## Canadian Retail Credit Risk Analytics: Explainable Default Prediction, Portfolio Monitoring, Threshold Strategy, and Model Governance
+## Retail Credit Risk Analytics: Explainable Default Prediction, Portfolio Monitoring, Threshold Strategy, and Model Governance
 
-This project is an end-to-end credit risk analytics and machine-learning workflow for a Canadian retail lending portfolio. It is designed as a finance-industry portfolio project that demonstrates credit-risk business understanding, Python analytics, machine learning, explainable AI, threshold strategy, and model governance.
+An end-to-end credit risk analytics and machine-learning workflow on an anonymized retail lending workbook (134,417 loans). It covers data reconciliation, portfolio analysis, leakage-reviewed modelling, threshold strategy, explainable AI and model governance.
 
 The model is framed as an **early-warning default-risk ranking and manual-review prioritization tool**. It is **not** presented as an automated credit-decline, pricing, or adverse-action engine.
 
@@ -37,7 +37,7 @@ Retail lenders need reliable early-warning indicators of borrower default risk. 
 ## Methodology
 
 1. Multi-sheet Excel ingestion
-2. Record-grain validation to prevent many-to-many merge inflation
+2. Record-grain validation: 665 borrower IDs appear twice in every sheet, so sheets are joined on borrower ID plus record sequence (a plain ID join would create 9,310 extra rows)
 3. Data-quality review and missingness profiling
 4. Cleaning, standardization, and audit-table creation
 5. Portfolio monitoring and segment-risk analysis
@@ -107,9 +107,7 @@ The recommended governance decision is to use the model for **portfolio analytic
 
 ---
 
-## Portfolio Value
-
-This project demonstrates skills relevant to Canadian finance and banking roles:
+## Skills Applied
 
 - Credit risk analytics
 - Portfolio monitoring

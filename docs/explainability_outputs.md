@@ -40,8 +40,8 @@ Recommended output examples:
 
 ```text
 reports/figures/08_xai_global_grouped_shap_top_features.png
-reports/tables/xai_global_feature_importance.csv
-reports/tables/xai_grouped_driver_summary.csv
+reports/tables/08_xai_global_shap_importance_transformed.csv
+reports/tables/08_xai_grouped_shap_importance.csv
 ```
 
 ## Local Explainability
@@ -51,8 +51,8 @@ Local explanations are used for borrower-level review. They help explain why a b
 Recommended output examples:
 
 ```text
-reports/tables/xai_local_explanations_sample.csv
-reports/tables/stakeholder_metric_interpretation.csv
+reports/tables/xai_individual_local_explanations.csv
+reports/tables/08_xai_stakeholder_metric_impact_summary.csv
 ```
 
 ## Anchor-Style Rules
@@ -82,14 +82,14 @@ Explainability outputs should be reviewed alongside data-quality and model-risk 
 | Interpretability | Validate that explanations are understandable to business stakeholders |
 | Responsible use | Confirm explanations support manual review, not automated decisioning |
 
-## Recommended Interview Talking Points
+## Key Points for Reviewers
 
-1. Why SHAP was used to support global and borrower-level explanation.
-2. How explanations improve trust but do not remove the need for model governance.
-3. Why counterfactuals are diagnostic and not customer-facing recommendations.
-4. How explanation outputs can support model validation and stakeholder review.
-5. How feature drivers should be monitored over time for drift and proxy-risk concerns.
+1. SHAP supports both portfolio-level and borrower-level explanation.
+2. Explanations improve transparency but do not replace model governance.
+3. Counterfactuals are diagnostic, not customer-facing recommendations.
+4. Several top drivers are data-quality and missingness flags, which reflect how data was captured rather than borrower behaviour; they are monitored for drift.
+5. Feature drivers should be monitored over time for drift and proxy-risk concerns.
 
 ## Summary
 
-The explainability layer strengthens the project by showing not only model performance, but also model behaviour. This is important for credit-risk analytics because financial-services models must be interpretable, monitored, and governed before they can support real business decisions.
+The explainability layer shows how the model behaves, not only how well it scores. Financial-services models must be interpretable, monitored and governed before they can support real business decisions.

@@ -10,8 +10,8 @@ This document summarizes the model-development results for the Retail Credit Ris
 |---|---:|
 | Portfolio records | 134,417 |
 | Observed default rate | 9.04% |
-| Total portfolio exposure | ~$14.70B |
-| Defaulted exposure share | 5.96% |
+| Total recorded loan amount | ~14.70B (currency not stated in the source) |
+| Defaulted share of recorded amount | 5.96% (understated: 36.7% of defaulters have no amount recorded, against 19.0% of non-defaulters) |
 | Modelling objective | Default-risk ranking |
 | Primary operating use | Manual-review prioritization |
 

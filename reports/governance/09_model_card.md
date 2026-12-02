@@ -1,4 +1,4 @@
-# Model Card - Canadian Retail Credit Risk XAI
+# Model Card - Retail Credit Risk XAI
 
 ## Model overview
 

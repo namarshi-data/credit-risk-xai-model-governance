@@ -12,12 +12,12 @@ This document explains the notebook sequence used in the Retail Credit Risk Anal
 | `01_data_ingestion_and_schema_review.ipynb` | Reviews Excel workbook sheets, validates record grain, and documents merge logic | Schema summary and ingestion checks |
 | `02_data_quality_assessment.ipynb` | Assesses missingness, duplicates, invalid values, logical issues, and leakage risks | Data-quality findings and issue log |
 | `03_data_cleaning_and_preprocessing.ipynb` | Cleans data, creates missingness flags, standardizes fields, and generates audit outputs | Cleaned modelling-ready dataset |
-| `04_credit_risk_eda_and_portfolio_monitoring.ipynb` | Performs portfolio monitoring, exposure analysis, segment risk review, and EDA | Portfolio risk insights and monitoring tables |
-| `05_feature_engineering_and_leakage_review.ipynb` | Engineers features, defines leakage-safe modelling policy, and prepares train/validation/test splits | Feature set and modelling splits |
-| `06_model_training_and_evaluation.ipynb` | Trains and compares Logistic Regression, Random Forest, and XGBoost models | Model comparison and validation results |
+| `04_credit_risk_eda_statistical_analysis_and_portfolio_monitoring.ipynb` | Performs portfolio monitoring, exposure analysis, segment risk review, and EDA | Portfolio risk insights and monitoring tables |
+| `05_feature_engineering_leakage_safe_selection.ipynb` | Engineers features, defines leakage-safe modelling policy, and prepares train/validation/test splits | Feature set and modelling splits |
+| `06_model_training_evaluation.ipynb` | Trains and compares Logistic Regression, Random Forest, and XGBoost models | Model comparison and validation results |
 | `07_threshold_selection_and_business_costing.ipynb` | Selects operating threshold using validation data, review-cap limits, and cost assumptions | Selected threshold and test confirmation |
 | `08_explainable_ai_shap_anchors_counterfactuals.ipynb` | Produces SHAP explanations, local explanations, anchor-style rules, and counterfactual diagnostics | Explainability artifacts and stakeholder interpretation tables |
-| `09_model_governance_and_monitoring.ipynb` | Creates model card, validation summary, monitoring plan, control register, and stakeholder brief | Governance documentation and monitoring outputs |
+| `09_model_governance_monitoring_and_stakeholder_reporting.ipynb` | Creates model card, validation summary, monitoring plan, control register, and stakeholder brief | Governance documentation and monitoring outputs |
 
 ## Workflow Logic
 
@@ -47,14 +47,14 @@ Model governance and monitoring documentation
 
 ## Suggested Review Order
 
-For recruiters or hiring managers, the fastest review path is:
+For a quick review, read these notebooks first:
 
 1. `00_project_brief_and_business_context.ipynb`
-2. `04_credit_risk_eda_and_portfolio_monitoring.ipynb`
-3. `06_model_training_and_evaluation.ipynb`
+2. `04_credit_risk_eda_statistical_analysis_and_portfolio_monitoring.ipynb`
+3. `06_model_training_evaluation.ipynb`
 4. `07_threshold_selection_and_business_costing.ipynb`
 5. `08_explainable_ai_shap_anchors_counterfactuals.ipynb`
-6. `09_model_governance_and_monitoring.ipynb`
+6. `09_model_governance_monitoring_and_stakeholder_reporting.ipynb`
 
 For technical review, run the notebooks from `00` to `09` in order.
 

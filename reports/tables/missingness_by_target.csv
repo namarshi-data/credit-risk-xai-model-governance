@@ -1,9 +1,0 @@
-column,missing_count_non_default,missing_rate_non_default,missing_count_default,missing_rate_default,absolute_gap,total_missing_count
-amount,23165,18.95,4454,36.65,17.7,27619
-employment_type,73003,59.71,6683,54.99,4.72,79686
-tier_of_employment,73003,59.71,6683,54.99,4.72,79686
-social_profile,40849,33.41,3997,32.89,0.52,44846
-married,40962,33.5,4122,33.92,0.41,45084
-is_verified,30450,24.91,3057,25.15,0.25,33507
-industry,4,0.0,0,0.0,0.0,4
-work_experience,4,0.0,0,0.0,0.0,4

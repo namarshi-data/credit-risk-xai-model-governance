@@ -40,6 +40,22 @@ GOVERNANCE_MONITORING_FIELDS = [
     "is_verified",
 ]
 
+# Missing-value flags carry the same proxy risk as the field they are built from.
+PROXY_DERIVED_FLAG_FIELDS = [f"{col}_missing_flag" for col in SENSITIVE_OR_HIGH_RISK_PROXY_FIELDS]
+
+# Kept for data-quality reporting, excluded from model features:
+# - amount_missing_raw_flag duplicates amount_missing_flag (which also covers the 19
+#   non-positive amounts converted to missing).
+# - the data-quality issue counts include principal_exceeds_amount_flag, which uses
+#   principal received after origination (repayment information, i.e. leakage).
+DATA_QUALITY_REPORTING_ONLY_FIELDS = [
+    "amount_missing_raw_flag",
+    "core_data_quality_issue_count",
+    "has_core_data_quality_issue",
+    "broad_data_quality_issue_count",
+    "has_broad_data_quality_issue",
+]
+
 HIGH_CARDINALITY_OR_ENCRYPTED_FIELDS = [
     "industry",
     "role",
@@ -81,8 +97,10 @@ def feature_family_for_column(column: str) -> str:
         return "split_metadata"
     if column in REPAYMENT_MONITORING_FIELDS:
         return "repayment_monitoring"
-    if column in SENSITIVE_OR_HIGH_RISK_PROXY_FIELDS:
+    if column in SENSITIVE_OR_HIGH_RISK_PROXY_FIELDS or column in PROXY_DERIVED_FLAG_FIELDS:
         return "sensitive_or_high_risk_proxy"
+    if column in DATA_QUALITY_REPORTING_ONLY_FIELDS:
+        return "data_quality_reporting_only"
     if column in GOVERNANCE_MONITORING_FIELDS:
         return "proxy_governance_review"
     if column in HIGH_CARDINALITY_OR_ENCRYPTED_FIELDS:
@@ -125,6 +143,20 @@ def policy_decision_for_column(column: str) -> tuple[str, str, str]:
             "audit_governance_only",
             "exclude_from_baseline",
             "Sensitive or high-risk proxy field retained only for governance review.",
+        )
+
+    if column in PROXY_DERIVED_FLAG_FIELDS:
+        return (
+            "audit_governance_only",
+            "exclude_from_baseline",
+            "Missing-value flag of a sensitive or proxy field; excluded together with the field.",
+        )
+
+    if column in DATA_QUALITY_REPORTING_ONLY_FIELDS:
+        return (
+            "data_quality_reporting_only",
+            "exclude_from_baseline",
+            "Duplicate data-quality signal, or a count that includes repayment information; kept for reporting only.",
         )
 
     if column in HIGH_CARDINALITY_OR_ENCRYPTED_FIELDS:
@@ -197,7 +229,8 @@ def make_leakage_review_table(df: pd.DataFrame) -> pd.DataFrame:
     rows = []
     review_groups = {
         "repayment_monitoring_only": REPAYMENT_MONITORING_FIELDS,
-        "sensitive_or_high_risk_proxy": SENSITIVE_OR_HIGH_RISK_PROXY_FIELDS,
+        "sensitive_or_high_risk_proxy": SENSITIVE_OR_HIGH_RISK_PROXY_FIELDS + PROXY_DERIVED_FLAG_FIELDS,
+        "data_quality_reporting_only": DATA_QUALITY_REPORTING_ONLY_FIELDS,
         "high_cardinality_or_encrypted": HIGH_CARDINALITY_OR_ENCRYPTED_FIELDS,
         "timing_review_required": TIMING_REVIEW_FIELDS,
     }
@@ -224,7 +257,13 @@ def validate_modeling_dataset_against_policy(
     policy: pd.DataFrame | None = None,
 ) -> pd.DataFrame:
     """Create QA checks for leakage-sensitive modelling datasets."""
-    blocked_fields = set(REPAYMENT_MONITORING_FIELDS + SENSITIVE_OR_HIGH_RISK_PROXY_FIELDS + HIGH_CARDINALITY_OR_ENCRYPTED_FIELDS)
+    blocked_fields = set(
+        REPAYMENT_MONITORING_FIELDS
+        + SENSITIVE_OR_HIGH_RISK_PROXY_FIELDS
+        + PROXY_DERIVED_FLAG_FIELDS
+        + DATA_QUALITY_REPORTING_ONLY_FIELDS
+        + HIGH_CARDINALITY_OR_ENCRYPTED_FIELDS
+    )
     present_blocked = sorted(blocked_fields.intersection(modeling_df.columns))
 
     if policy is not None and not policy.empty and {"feature", "baseline_model_policy"}.issubset(policy.columns):

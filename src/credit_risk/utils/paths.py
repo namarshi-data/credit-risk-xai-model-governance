@@ -1,16 +1,35 @@
-from pathlib import Path
+"""Project path constants, re-exported from ``credit_risk.config``.
 
-PROJECT_ROOT = Path(**file**).resolve().parents[1]
+``credit_risk.config`` is the single source of truth for paths; this module keeps the
+shorter import path available.
+"""
 
-CONFIG_DIR = PROJECT_ROOT / "config"
-DATA_DIR = PROJECT_ROOT / "data"
-RAW_DATA_DIR = DATA_DIR / "raw"
-INTERIM_DATA_DIR = DATA_DIR / "interim"
-PROCESSED_DATA_DIR = DATA_DIR / "processed"
+from credit_risk.config import (
+    CONFIG_DIR,
+    DATA_DIR,
+    FIGURES_DIR,
+    GOVERNANCE_DIR,
+    HTML_REPORTS_DIR,
+    INTERIM_DATA_DIR,
+    MODEL_ARTIFACTS_DIR,
+    PROCESSED_DATA_DIR,
+    PROJECT_ROOT,
+    RAW_DATA_DIR,
+    REPORTS_DIR,
+    TABLES_DIR,
+)
 
-REPORTS_DIR = PROJECT_ROOT / "reports"
-FIGURES_DIR = REPORTS_DIR / "figures"
-TABLES_DIR = REPORTS_DIR / "tables"
-MODEL_ARTIFACTS_DIR = REPORTS_DIR / "model_artifacts"
-GOVERNANCE_DIR = REPORTS_DIR / "governance"
-HTML_REPORTS_DIR = REPORTS_DIR / "html"
+__all__ = [
+    "CONFIG_DIR",
+    "DATA_DIR",
+    "FIGURES_DIR",
+    "GOVERNANCE_DIR",
+    "HTML_REPORTS_DIR",
+    "INTERIM_DATA_DIR",
+    "MODEL_ARTIFACTS_DIR",
+    "PROCESSED_DATA_DIR",
+    "PROJECT_ROOT",
+    "RAW_DATA_DIR",
+    "REPORTS_DIR",
+    "TABLES_DIR",
+]

@@ -2,7 +2,7 @@
 
 ## Purpose
 
-This runbook explains how to reproduce the Canadian Retail Credit Risk XAI project locally from raw workbook to final governance outputs.
+This runbook explains how to reproduce the project locally, from the raw workbook to the final governance outputs.
 
 ---
 
@@ -19,8 +19,8 @@ The project pins Python dependencies in `requirements.txt`.
 ## 1. Clone the Repository
 
 ```bash
-git clone <your-repo-url>
-cd canadian-retail-credit-risk-xai
+git clone https://github.com/namarshi-data/credit-risk-xai-model-governance.git
+cd credit-risk-xai-model-governance
 ```
 
 ---
@@ -115,7 +115,7 @@ reports/governance/09_model_monitoring_plan.md
 reports/governance/09_stakeholder_brief.md
 ```
 
-If older unprefixed duplicates exist, make sure they are either updated or excluded from the final GitHub presentation.
+Numbered files (`05_`, `06_` and so on) are the current outputs of each notebook or pipeline step.
 
 ---
 
@@ -123,7 +123,7 @@ If older unprefixed duplicates exist, make sure they are either updated or exclu
 
 ### Import errors from saved `.joblib` models
 
-Make sure `src/credit_risk/models/thresholding.py` contains compatibility functions used by Notebook 06/07/08.
+Saved models must be loaded with the same package versions used to train them. Reinstall from `requirements.txt`, or rerun Notebook 06 to retrain.
 
 ### Deepchecks or joblib warnings
 
@@ -131,11 +131,11 @@ Warnings related to `joblib_memmapping_folder` or `resource_tracker` are usually
 
 ### SHAP shows `feature_0`, `feature_1`, etc.
 
-Use the feature-name-fixed version of `src/credit_risk/explainability/shap_analysis.py`. Final SHAP outputs should show business-readable names such as `interest_rate`, `amount_missing_flag`, and `total_income_pa`.
+The explainability step maps transformed columns back to feature names using the fitted preprocessor. If generic names appear, rerun Notebook 06 so the saved model and its feature metadata match, then rerun Notebook 08.
 
-### Notebook 08 shows stale threshold
+### Notebook 08 shows a stale threshold
 
-Copy or regenerate the final `07_operational_threshold_recommendation_validation.csv` and rerun Notebook 08.
+Notebook 08 reads `07_operational_threshold_recommendation_validation.csv` first. Rerun Notebook 07 (or `run_threshold_selection_pipeline.py`) before Notebook 08.
 
 ---
 
@@ -164,10 +164,11 @@ Row-level prediction, SHAP, and counterfactual outputs should also be reviewed b
 
 ---
 
-## 10. Recommended Validation Command
+## 10. Validation Commands
 
-```powershell
-python -m py_compile scripts/run_threshold_selection_pipeline.py
-python -m py_compile scripts/run_explainability_pipeline.py
-python -m py_compile scripts/run_governance_pipeline.py
+The same checks run in GitHub Actions on every push:
+
+```bash
+python -m compileall -q src scripts tests
+pytest tests -q
 ```

@@ -49,14 +49,14 @@ The project is framed as a default-risk ranking and manual-review prioritization
 
 | Output | Purpose |
 |---|---|
-| `reports/governance/model_card.md` | Summarizes model purpose, intended use, performance, explainability, limitations, and controls |
-| `reports/governance/model_validation_summary.md` | Documents validation/test evidence and governance decision |
-| `reports/governance/stakeholder_brief.md` | Explains model performance and business use in non-technical language |
-| `reports/governance/model_monitoring_plan.md` | Defines monitoring cadence, KPIs, risk limits, and escalation actions |
-| `reports/tables/model_control_register.csv` | Lists model-risk controls and ownership |
-| `reports/tables/model_risk_limit_register.csv` | Defines monitoring thresholds and breach actions |
-| `reports/tables/model_monitoring_kpi_snapshot.csv` | Provides initial monitoring baseline |
-| `reports/tables/model_governance_summary.csv` | Provides executive governance summary |
+| `reports/governance/09_model_card.md` | Summarizes model purpose, intended use, performance, explainability, limitations, and controls |
+| `reports/governance/09_model_validation_summary.md` | Documents validation/test evidence and governance decision |
+| `reports/governance/09_stakeholder_brief.md` | Explains model performance and business use in non-technical language |
+| `reports/governance/09_model_monitoring_plan.md` | Defines monitoring cadence, KPIs, risk limits, and escalation actions |
+| `reports/tables/09_model_control_register.csv` | Lists model-risk controls and ownership |
+| `reports/tables/09_model_risk_limit_register.csv` | Defines monitoring thresholds and breach actions |
+| `reports/tables/09_monitoring_kpi_snapshot.csv` | Provides initial monitoring baseline |
+| `reports/tables/09_model_governance_summary.csv` | Provides executive governance summary |
 
 ## Monitoring Plan
 

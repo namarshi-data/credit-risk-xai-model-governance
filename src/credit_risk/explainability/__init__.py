@@ -1,1 +1,1 @@
-"""Explainability utilities for the Canadian retail credit-risk XAI project."""
+"""Explainability utilities for the retail credit-risk XAI project."""

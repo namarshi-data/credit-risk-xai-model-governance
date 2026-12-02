@@ -1,10 +1,10 @@
 # Project Case Study
 
-## Canadian Retail Credit Risk Analytics
+## Retail Credit Risk Analytics
 
 ### One-Line Summary
 
-Built an end-to-end credit risk analytics workflow that ranks borrowers by default risk, selects an operational review threshold, explains model decisions, and documents governance controls for a Canadian retail lending portfolio.
+Built an end-to-end credit risk analytics workflow that ranks borrowers by default risk, selects an operational review threshold, explains model decisions, and documents governance controls for an anonymized retail lending portfolio.
 
 ---
 
@@ -24,9 +24,9 @@ This project answers five business questions:
 
 ## 2. Data Challenge
 
-The raw data was supplied across multiple Excel sheets. The most important data engineering issue was **record-grain integrity**. Some borrower IDs appeared more than once across source sheets, so a naive merge on borrower ID alone could inflate the dataset and distort portfolio metrics.
+The raw data was supplied across four Excel sheets. The most important data engineering issue was **record-grain integrity**: 665 borrower IDs appear twice in every sheet. Joining on borrower ID alone produced 143,727 rows instead of 134,417 and raised the default rate from 9.04% to 9.37%.
 
-The project uses a safer grain-validation approach to preserve borrower records and avoid many-to-many merge inflation.
+The sheets are joined on borrower ID plus record sequence, and the row count reconciles to the source.
 
 ---
 
@@ -139,24 +139,23 @@ Governance decision: the model is suitable for portfolio analytics and manual-re
 
 ---
 
-## 9. What This Demonstrates to Employers
+## 9. Skills Applied
 
-This project demonstrates the ability to:
+The project applies:
 
-- Translate a credit-risk problem into an analytical workflow
-- Build reproducible Python pipelines
-- Handle data-quality and leakage issues
-- Evaluate imbalanced models appropriately
-- Convert model scores into operational decisions
-- Explain model outputs to stakeholders
-- Produce model governance documentation
-- Think like a finance/risk analytics professional rather than only a coder
+- Translating a credit-risk problem into an analytical workflow
+- Reproducible Python pipelines
+- Data-quality and leakage controls
+- Evaluation of imbalanced classification models
+- Converting model scores into operational decisions
+- Explaining model outputs to stakeholders
+- Model governance documentation
 
 ---
 
 ## 10. Limitations
 
-- The dataset is for portfolio demonstration, not production banking.
+- The data is an anonymized lending workbook, not a production bank portfolio.
 - Business-cost assumptions are illustrative.
 - Counterfactuals are diagnostic only.
 - Production use would require independent model validation, fairness testing, calibration review, privacy/legal review, monitoring automation, and governance approval.
